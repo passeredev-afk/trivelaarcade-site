@@ -1,0 +1,138 @@
+/* Home page. The colours, the font (Chakra Petch, SIL Open Font Licence) and the caption bands are the game's own. */
+@font-face { font-family:"Chakra Petch"; font-style:italic; font-weight:700; font-display:swap; src:url("/assets/chakra-petch-bolditalic.woff2") format("woff2"); }
+@font-face { font-family:"Chakra Petch"; font-style:normal; font-weight:600; font-display:swap; src:url("/assets/chakra-petch-semibold.woff2") format("woff2"); }
+
+:root {
+  --ink:#0c1e2b; --ink-deep:#061119; --ink-soft:#16303f;
+  --cream:#f4efe1; --dim:#a9bcc4;
+  --coral:#ff6b57; --yellow:#ffd23f; --mint:#8be9c8;
+  --grass:#5aa544; --grass-dark:#4f9a3d;
+  --display:"Chakra Petch","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--ink); color:var(--cream); font:17px/1.55 var(--body); }
+img, video { display:block; max-width:100%; height:auto; }
+a { color:var(--mint); }
+a:focus-visible, video:focus-visible, .strip:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+h1, h2, h3 { font-family:var(--display); text-transform:uppercase; margin:0; }
+h1, h2 { font-style:italic; font-weight:700; line-height:1.02; letter-spacing:.005em; text-wrap:balance; }
+h3 { font-style:normal; font-weight:600; letter-spacing:.08em; }
+em { font-style:inherit; color:var(--yellow); }
+p { margin:0; }
+
+/* Top bar */
+.top { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1120px; margin:0 auto; padding:16px 20px 0; }
+.brand img { width:150px; }
+.top-link { font-family:var(--display); font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:.82rem; color:var(--cream); text-decoration:none; padding:8px 12px; border:2px solid rgba(244,239,225,.35); border-radius:3px; }
+.top-link:hover { border-color:var(--yellow); color:var(--yellow); }
+
+/* The install button: the game's yellow KICK OFF button, with the logo's coral shadow */
+.cta { display:inline-flex; align-items:center; gap:.6em; padding:15px 22px 15px 20px; background:var(--yellow); color:var(--ink); font-family:var(--display); font-style:italic; font-weight:700; font-size:clamp(.88rem, 4.35vw, 1.12rem); line-height:1.1; letter-spacing:.02em; text-transform:uppercase; text-decoration:none; border-radius:3px; box-shadow:5px 5px 0 var(--coral); transition:transform .08s ease, box-shadow .08s ease; }
+.cta::before { content:""; flex:none; border-style:solid; border-width:.42em 0 .42em .68em; border-color:transparent transparent transparent var(--ink); }
+.cta:hover { transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--coral); }
+.cta:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--coral); }
+.cta:focus-visible { outline-color:var(--cream); outline-offset:8px; }
+
+/* Hero */
+.hero { padding:26px 0 56px; background:
+  linear-gradient(180deg, rgba(12,30,43,0) 55%, var(--ink-deep) 100%),
+  repeating-linear-gradient(104deg, rgba(255,255,255,.022) 0 46px, rgba(255,255,255,0) 46px 92px); }
+.hero-grid { display:grid; gap:30px; }
+.pill { display:inline-flex; align-items:center; gap:8px; font-family:var(--display); font-weight:600; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mint); margin-bottom:14px; }
+.dot { width:9px; height:9px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 0 rgba(255,107,87,.6); animation:live 2s ease-out infinite; }
+@keyframes live { to { box-shadow:0 0 0 9px rgba(255,107,87,0); } }
+h1 { font-size:clamp(2.35rem, 10.4vw, 4.3rem); }
+h1 .line2 { display:block; margin-top:.14em; font-size:.62em; line-height:1.08; }
+.lede { margin-top:18px; max-width:34em; color:var(--cream); font-size:1.06rem; }
+.cta-row { margin-top:24px; }
+.chips { list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; margin:20px 0 0; padding:0; font-family:var(--display); font-weight:600; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+.chips li { display:flex; align-items:center; gap:7px; }
+.chips li::before { content:""; width:9px; height:3px; background:var(--yellow); transform:skewX(-20deg); }
+.hero-film video { width:100%; aspect-ratio:16/9; background:var(--ink-deep); border-radius:3px; box-shadow:7px 7px 0 var(--coral); }
+.film-note { margin-top:16px; font-size:.84rem; color:var(--dim); }
+
+/* Section headings carry the logo's broken yellow rule */
+section h2 { font-size:clamp(1.9rem, 7.2vw, 3rem); }
+section h2::after { content:""; display:block; width:min(250px, 62%); height:6px; margin-top:14px; background:
+  linear-gradient(90deg, var(--yellow) 0 56%, transparent 56% 59%, var(--yellow) 59% 82%, transparent 82% 85%, var(--yellow) 85% 100%); transform:skewX(-20deg); transform-origin:left bottom; }
+.sub { margin-top:16px; max-width:38em; font-size:1.06rem; }
+
+/* How it plays: on the grass */
+.how { padding:56px 0 64px; color:var(--ink); background:repeating-linear-gradient(104deg, var(--grass) 0 120px, var(--grass-dark) 120px 240px); }
+.how h2::after { background:linear-gradient(90deg, var(--ink) 0 56%, transparent 56% 59%, var(--ink) 59% 82%, transparent 82% 85%, var(--ink) 85% 100%); }
+.how .sub { font-weight:600; }
+.cards { display:grid; gap:22px; margin-top:30px; }
+.card { background:var(--ink); color:var(--cream); border-radius:3px; overflow:hidden; box-shadow:6px 6px 0 rgba(6,17,25,.45); }
+.card h3, .strip figcaption { padding:13px 12px 11px; text-align:center; font-size:1rem; color:var(--cream); border-bottom:3px solid var(--coral); }
+.card img { width:100%; }
+.card p { padding:16px 18px 20px; font-size:.98rem; }
+
+/* What's in the beta */
+.beta { padding:60px 0 64px; background:var(--ink); }
+.features { list-style:none; display:grid; gap:26px 30px; margin:32px 0 0; padding:0; }
+.features h3 { font-size:.98rem; color:var(--yellow); margin-bottom:6px; }
+.features p { color:var(--cream); font-size:.98rem; }
+.features li { padding-left:16px; border-left:3px solid var(--coral); }
+.later { margin-top:30px; color:var(--dim); font-size:.95rem; }
+.strip { display:flex; gap:16px; margin-top:40px; padding:4px 20px 14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 20px; -webkit-overflow-scrolling:touch; scrollbar-color:var(--ink-soft) transparent; }
+.strip figure { flex:none; width:min(80vw, 520px); margin:0; background:var(--ink-deep); border-radius:3px; overflow:hidden; scroll-snap-align:start; }
+.strip figcaption { font-family:var(--display); font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.strip img { width:100%; }
+
+/* Feedback: the game's cream panels */
+.feedback { padding:60px 0 64px; background:var(--cream); color:var(--ink); }
+.feedback h2::after { background:linear-gradient(90deg, var(--coral) 0 56%, transparent 56% 59%, var(--coral) 59% 82%, transparent 82% 85%, var(--coral) 85% 100%); }
+.feedback a { color:#0b5c43; font-weight:600; }
+.ways { display:grid; gap:16px; margin-top:30px; }
+.way { background:#fffdf6; border:2px solid var(--ink); border-radius:3px; padding:18px 18px 20px; box-shadow:5px 5px 0 var(--ink); }
+.way h3 { font-size:.98rem; margin-bottom:8px; }
+.way p { font-size:.98rem; overflow-wrap:anywhere; }
+.notify { margin-top:34px; max-width:40em; }
+
+/* Closing banner */
+.closer { position:relative; background:var(--ink-deep); }
+.closer-art { width:100%; }
+.closer-copy { padding:30px 20px 46px; text-align:center; }
+.closer h2 { font-size:clamp(2.1rem, 9vw, 3.6rem); }
+.closer h2::after { display:none; }
+.closer .small { margin-top:20px; font-size:.86rem; color:var(--dim); }
+
+/* Footer */
+.foot { padding:34px 0 110px; background:var(--ink-deep); color:var(--dim); font-size:.86rem; }
+.foot p + p { margin-top:10px; }
+.foot-links { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.95rem; }
+
+/* The button that follows you down the page */
+.sticky { position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; justify-content:center; padding:12px 16px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(6,17,25,0), rgba(6,17,25,.94) 38%); transform:translateY(110%); transition:transform .22s ease; pointer-events:none; }
+.sticky.on { transform:none; pointer-events:auto; }
+.sticky[hidden] { display:none; }
+.sticky .cta { font-size:1rem; padding:13px 18px 13px 16px; }
+
+@media (min-width:620px) {
+  .features { grid-template-columns:1fr 1fr; }
+  .ways { grid-template-columns:repeat(3, 1fr); }
+}
+@media (min-width:900px) {
+  .top { padding-top:22px; }
+  .brand img { width:190px; }
+  .hero { padding:44px 0 84px; }
+  .hero-grid { grid-template-columns:minmax(0, 5fr) minmax(0, 6fr); align-items:center; gap:52px; }
+  h1 { font-size:clamp(3rem, 5.3vw, 4.5rem); }
+  .cards { grid-template-columns:repeat(3, 1fr); }
+  .features { grid-template-columns:repeat(3, 1fr); }
+  .how, .beta, .feedback { padding-top:84px; padding-bottom:88px; }
+  .strip { padding-left:max(20px, calc((100vw - 1120px) / 2 + 20px)); scroll-padding-left:max(20px, calc((100vw - 1120px) / 2 + 20px)); }
+  .closer-art { height:min(560px, 46vw); object-fit:cover; object-position:70% 50%; }
+  .closer::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(6,17,25,.9) 0%, rgba(6,17,25,.62) 34%, rgba(6,17,25,0) 60%); }
+  .closer-copy { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; padding:0 0 0 max(20px, calc((100vw - 1120px) / 2 + 20px)); }
+  .closer .small { color:var(--cream); text-shadow:0 1px 6px var(--ink-deep); }
+  .foot { padding-bottom:40px; }
+  .sticky { justify-content:flex-end; background:none; padding:0 24px 24px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dot { animation:none; }
+  .cta, .sticky { transition:none; }
+}
