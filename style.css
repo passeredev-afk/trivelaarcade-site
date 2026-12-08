@@ -10,3 +10,5 @@ p, li { color:var(--fg); }
 a { color:var(--accent); }
 ul { padding-left:1.2em; }
 footer { margin-top:48px; font-size:.9rem; color:var(--dim); }
+.play { display:inline-block; margin:8px 0 0; padding:12px 20px; border-radius:10px; background:var(--accent); color:var(--bg); font-weight:700; text-decoration:none; }
+.play:hover, .play:focus-visible { filter:brightness(1.08); }
